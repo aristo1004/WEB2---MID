@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>About</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="min-h-screen flex flex-col bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 text-slate-50">
+
+<div th:replace="~{fragments/layout :: navbar}"></div>
+
+<main class="flex-1 relative">
+    <div class="pointer-events-none absolute inset-0 opacity-50">
+        <div class="absolute -top-8 right-0 h-40 w-40 rounded-full bg-emerald-500/20 blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 h-48 w-48 rounded-full bg-sky-500/10 blur-3xl"></div>
+    </div>
+
+    <div class="relative max-w-4xl mx-auto px-4 py-8">
+        <div class="bg-slate-950/70 rounded-3xl border border-slate-800 shadow-soft p-8 backdrop-blur">
+            <h1 class="text-2xl md:text-3xl font-bold mb-2 text-white"
+                th:text="${appName}">Spring MVC Lab</h1>
+            <p class="text-xs md:text-sm text-slate-300 mb-4">
+                Versi <span class="text-emerald-400 font-semibold" th:text="${version}">1.0</span>
+            </p>
+
+            <p class="text-sm text-slate-300 mb-4">
+                Dibuat oleh
+                <span class="font-semibold text-emerald-300" th:text="${author}">Nama Kamu</span>
+            </p>
+
+            <div>
+                <h2 class="text-lg font-semibold mb-2 text-slate-100">Teknologi yang digunakan</h2>
+                <ul class="list-disc list-inside text-sm text-slate-300 space-y-1">
+                    <li th:each="tech : ${technologies}"
+                        th:text="${tech}">Spring Boot</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+
+</body>
+</html>
+

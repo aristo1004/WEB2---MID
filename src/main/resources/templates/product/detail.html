@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${title}">Detail Produk</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0f172a',
+                        accent: '#22c55e'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="min-h-screen flex flex-col bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 text-slate-50">
+
+<div th:replace="~{fragments/layout :: navbar}"></div>
+
+<main class="flex-1 relative">
+    <div class="pointer-events-none absolute inset-0 opacity-50">
+        <div class="absolute -top-10 left-0 h-40 w-40 rounded-full bg-emerald-500/20 blur-3xl"></div>
+        <div class="absolute bottom-0 right-0 h-52 w-52 rounded-full bg-sky-500/10 blur-3xl"></div>
+    </div>
+
+    <div class="relative max-w-4xl mx-auto px-4 py-8">
+
+        <div class="mb-4">
+            <nav aria-label="Breadcrumb">
+                <ol class="flex items-center space-x-1 text-[11px] text-slate-300">
+                    <li>
+                        <a th:href="@{/}" class="hover:text-accent">Home</a>
+                    </li>
+                    <li><span>/</span></li>
+                    <li>
+                        <a th:href="@{/products}" class="hover:text-accent">Produk</a>
+                    </li>
+                    <li><span>/</span></li>
+                    <li class="text-slate-100 font-medium" th:text="${product != null} ? ${product.name} : 'Tidak Ditemukan'">
+                        Nama Produk
+                    </li>
+                </ol>
+            </nav>
+        </div>
+
+        <div th:if="${product != null}">
+            <h1 class="text-2xl md:text-3xl font-bold mb-4 text-white" th:text="${product.name}">Nama Produk</h1>
+
+            <div class="bg-slate-950/70 rounded-2xl border border-slate-800 shadow-soft p-6 backdrop-blur">
+                <dl class="divide-y divide-slate-800">
+                    <div class="py-3 grid grid-cols-3 gap-4">
+                        <dt class="text-xs md:text-sm font-medium text-slate-400">ID</dt>
+                        <dd class="text-xs md:text-sm text-slate-100 col-span-2" th:text="${product.id}">1</dd>
+                    </div>
+                    <div class="py-3 grid grid-cols-3 gap-4">
+                        <dt class="text-xs md:text-sm font-medium text-slate-400">Nama</dt>
+                        <dd class="text-xs md:text-sm text-slate-100 col-span-2" th:text="${product.name}">Nama</dd>
+                    </div>
+                    <div class="py-3 grid grid-cols-3 gap-4">
+                        <dt class="text-xs md:text-sm font-medium text-slate-400">Kategori</dt>
+                        <dd class="text-xs md:text-sm text-slate-100 col-span-2">
+                            <a th:href="@{/products/category/{cat}(cat=${product.category})}"
+                               th:text="${product.category}"
+                               class="inline-flex px-3 py-1 rounded-full bg-slate-900 text-slate-100 text-xs hover:bg-slate-800 border border-slate-600 transition">
+                                Kategori
+                            </a>
+                        </dd>
+                    </div>
+                    <div class="py-3 grid grid-cols-3 gap-4">
+                        <dt class="text-xs md:text-sm font-medium text-slate-400">Harga</dt>
+                        <dd class="text-xs md:text-sm text-emerald-400 col-span-2"
+                            th:text="'Rp ' + ${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')}">
+                            Rp 0
+                        </dd>
+                    </div>
+                    <div class="py-3 grid grid-cols-3 gap-4 items-center">
+                        <dt class="text-xs md:text-sm font-medium text-slate-400">Stok</dt>
+                        <dd class="text-xs md:text-sm text-slate-100 col-span-2 flex items-center space-x-2">
+                            <span th:text="${product.stock}">0</span>
+                            <span th:if="${product.stock < 20}"
+                                  class="inline-flex items-center px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-300 text-[11px] font-medium border border-rose-500/60">
+                                Stok Menipis
+                            </span>
+                            <span th:if="${product.stock >= 20}"
+                                  class="inline-flex items-center px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[11px] font-medium border border-emerald-500/60">
+                                Tersedia
+                            </span>
+                        </dd>
+                    </div>
+                </dl>
+            </div>
+        </div>
+
+        <div th:if="${product == null}">
+            <div class="bg-rose-500/10 border border-rose-500/70 text-rose-100 text-sm rounded-xl px-4 py-3 backdrop-blur">
+                <h2 class="font-semibold mb-1">Produk Tidak Ditemukan</h2>
+                <p th:text="${error}">Error message</p>
+            </div>
+        </div>
+
+        <div class="mt-6 flex flex-wrap gap-3">
+            <a th:href="@{/products}"
+               class="inline-flex items-center px-4 py-2 rounded-full border border-slate-600 text-sm text-slate-100 hover:bg-slate-900/80 transition">
+                Kembali ke Daftar
+            </a>
+            <a th:href="@{/}"
+               class="inline-flex items-center px-4 py-2 rounded-full bg-slate-950 border border-emerald-500 text-sm text-emerald-400 hover:bg-slate-900 transition">
+                Home
+            </a>
+        </div>
+
+    </div>
+</main>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+
+</body>
+</html>
+

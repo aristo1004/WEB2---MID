@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${title}">Home</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0f172a',
+                        accent: '#22c55e'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="min-h-screen flex flex-col bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 text-slate-50">
+
+<div th:replace="~{fragments/layout :: navbar}"></div>
+
+<main class="flex-1 relative">
+    <div class="pointer-events-none absolute inset-0 opacity-60">
+        <div class="absolute -top-32 -left-32 h-80 w-80 rounded-full bg-emerald-500/20 blur-3xl"></div>
+        <div class="absolute bottom-0 right-0 h-72 w-72 rounded-full bg-sky-500/10 blur-3xl"></div>
+    </div>
+
+    <div class="relative max-w-6xl mx-auto px-4 py-10">
+        <div class="bg-slate-950/60 border border-slate-800/80 rounded-3xl shadow-soft p-8 md:p-10 backdrop-blur">
+            <p class="text-xs md:text-sm font-semibold text-emerald-400 uppercase tracking-[0.25em] mb-3">WEB-202 &middot; Week 4</p>
+            <h1 class="text-3xl md:text-4xl font-bold mb-3 text-white" th:text="${title}">Spring MVC Lab</h1>
+            <p class="text-slate-300 mb-6 max-w-xl" th:text="${description}">
+                Latihan Week 4 - MVC Pattern &amp; Controller Layer
+            </p>
+
+            <div class="grid md:grid-cols-2 gap-8 mt-4">
+                <section>
+                    <h2 class="text-lg font-semibold mb-3 text-slate-100">Jelajahi Produk</h2>
+                    <p class="text-xs text-slate-400 mb-4">
+                        Coba berbagai endpoint Controller dan lihat bagaimana data dikirim ke view dengan Thymeleaf.
+                    </p>
+                    <div class="flex flex-wrap gap-3">
+                        <a th:href="@{/products}"
+                           class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-500 text-slate-950 text-sm font-semibold shadow-soft hover:bg-emerald-400 transition">
+                            Semua Produk
+                        </a>
+                        <a th:href="@{/products/category/Elektronik}"
+                           class="inline-flex items-center px-4 py-2 rounded-full bg-sky-500/15 text-sky-200 text-xs font-medium hover:bg-sky-500/25 transition border border-sky-500/40">
+                            Elektronik
+                        </a>
+                        <a th:href="@{/products/category/Buku}"
+                           class="inline-flex items-center px-4 py-2 rounded-full bg-emerald-500/15 text-emerald-200 text-xs font-medium hover:bg-emerald-500/25 transition border border-emerald-500/40">
+                            Buku
+                        </a>
+                        <a th:href="@{/products/category/Makanan}"
+                           class="inline-flex items-center px-4 py-2 rounded-full bg-amber-500/15 text-amber-200 text-xs font-medium hover:bg-amber-500/25 transition border border-amber-500/40">
+                            Makanan
+                        </a>
+                    </div>
+                </section>
+
+                <section class="bg-slate-900/60 rounded-2xl border border-slate-700/80 p-5 shadow-inner backdrop-blur">
+                    <h2 class="text-lg font-semibold mb-3 text-slate-100">Latihan Minggu Ini</h2>
+                    <ul class="space-y-2 text-sm text-slate-300">
+                        <li><span class="font-semibold">Latihan 1:</span> @Controller, Model, dan Thymeleaf</li>
+                        <li><span class="font-semibold">Latihan 2:</span> Navigasi multi-halaman &amp; layout dengan fragment</li>
+                        <li>Menggunakan Tailwind CSS (CDN) untuk styling yang modern dan responsif.</li>
+                    </ul>
+                </section>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+
+</body>
+</html>
+

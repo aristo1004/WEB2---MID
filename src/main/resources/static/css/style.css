@@ -1,0 +1,32 @@
+/* Custom styles kecil untuk melengkapi Tailwind */
+
+body {
+    scroll-behavior: smooth;
+}
+
+.search-form {
+    max-width: 420px;
+}
+
+.product-card {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+}
+
+.stock-low {
+    color: #dc2626;
+    font-weight: 600;
+}
+
+.stock-ok {
+    color: #16a34a;
+}
+
+.category-badge {
+    font-size: 0.75rem;
+}
+

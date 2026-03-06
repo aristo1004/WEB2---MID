@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Layout</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#020617',
+                        accent: '#22c55e'
+                    },
+                    boxShadow: {
+                        'soft': '0 18px 45px rgba(15,23,42,0.35)'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body>
+
+<nav th:fragment="navbar"
+     class="sticky top-0 z-30 border-b border-slate-800/60 bg-gradient-to-r from-primary via-slate-900 to-slate-800/95 text-slate-50 shadow-md backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+        <a th:href="@{/}" class="inline-flex items-center gap-2">
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-slate-900 shadow-soft text-accent text-lg font-bold">
+                S
+            </span>
+            <span class="flex flex-col">
+                <span class="text-sm font-semibold tracking-tight leading-tight">
+                    Spring MVC Lab
+                </span>
+                <span class="text-[11px] text-slate-300 leading-tight">
+                    WEB-202 &middot; Week 4
+                </span>
+            </span>
+        </a>
+        <div class="flex items-center gap-1 text-xs sm:text-sm font-medium">
+            <a th:href="@{/}"
+               class="px-3 py-1.5 rounded-full text-slate-200 hover:text-white hover:bg-slate-800/70 transition-colors">
+                Home
+            </a>
+            <a th:href="@{/products}"
+               class="px-3 py-1.5 rounded-full text-slate-200 hover:text-white hover:bg-slate-800/70 transition-colors">
+                Produk
+            </a>
+            <a th:href="@{/products/categories}"
+               class="px-3 py-1.5 rounded-full text-slate-200 hover:text-white hover:bg-slate-800/70 transition-colors">
+                Kategori
+            </a>
+            <a th:href="@{/statistics}"
+               class="px-3 py-1.5 rounded-full text-slate-200 hover:text-white hover:bg-slate-800/70 transition-colors">
+                Statistik
+            </a>
+            <a th:href="@{/about}"
+               class="px-3 py-1.5 rounded-full text-slate-200 hover:text-white hover:bg-slate-800/70 transition-colors">
+                About
+            </a>
+        </div>
+    </div>
+</nav>
+
+<footer th:fragment="footer" class="mt-10 border-t border-slate-800/60 bg-gradient-to-b from-slate-900 via-slate-950 to-black">
+    <div class="max-w-6xl mx-auto px-4 py-6 text-center text-[11px] sm:text-xs text-slate-400 space-y-1">
+        <p>Spring MVC Lab &copy; 2026 &middot; WEB-202 Week 4</p>
+        <p>Dibangun dengan <span class="text-slate-200 font-medium">Spring Boot</span>, <span class="text-slate-200 font-medium">Thymeleaf</span>, dan <span class="text-emerald-400 font-semibold">Tailwind CSS</span></p>
+    </div>
+</footer>
+
+</body>
+</html>
+
